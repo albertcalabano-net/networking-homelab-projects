@@ -1,0 +1,145 @@
+Lab 05 — Port Security, CDP and LLDP
+
+SW1
+en
+conf t
+host SW1
+vlan 10
+name HR
+vlan 20
+name IT
+vlan 30
+name NOC
+int vlan 10
+int vlan 20
+int vlan 30
+int g0/0
+switchport trunk encapsulation dot1q
+swi mo trunk
+swi trunk all vlan 10,20,30
+int range g0/1-3
+switchport mode access
+int g0/1
+switchport access vlan 10
+switchport port-security
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+exit
+int g0/2
+switchport acc vlan 20
+switchport port-security
+switchport port-security mac-address sticky
+switchport port-security violation restrict
+int g0/3
+sw acc vlan 30
+switchport port-security
+switchport port-security mac-address sticky
+switchport port-security violation protect
+exit
+cdp run
+end
+wr
+
+
+==================================================
+
+SW2
+en
+conf t
+host SW2
+vlan 10
+name HR
+vlan 20
+name IT
+vlan 30
+name NOC
+int vlan 10
+int vlan 20
+int vlan 30
+int g0/0
+switchport trunk encapsulation dot1q
+swi mo trunk
+swi trunk all vlan 10,20,30
+int range g0/1-3
+switchport mode access
+int g0/1
+sw acc vlan 10
+switchport port-security
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+int g0/2
+sw acc vlan 20
+switchport port-security
+switchport port-security mac-address sticky
+switchport port-security violation restrict
+int g0/3
+sw acc vlan 30
+sw acc vlan 30
+switchport port-security
+switchport port-security mac-address sticky
+switchport port-security violation protect
+exit
+no cdp run
+lldp run
+end
+wr
+
+==================================================
+
+SW3
+en
+conf t
+host SW3
+lldp run
+vlan 10
+name HR
+vlan 20
+name IT
+vlan 30
+name NOC
+int vlan 10
+int vlan 20
+int vlan 30
+int g0/0
+switchport trunk encapsulation dot1q
+swi mo trunk
+swi trunk all vlan 10,20,30
+lldp receive
+lldp transmit
+exit
+int g0/1
+switchport trunk encapsulation dot1q
+swi mo trunk
+swi trunk all vlan 10,20,30
+end
+wr
+
+==================================================
+
+VLAN 10
+VPC3
+ip 10.10.10.50/24 10.10.10.1
+
+VPC4
+ip 10.10.10.55/24 10.10.10.1
+
+==================================================
+
+VLAN 20
+VPC2
+ip 10.10.20.50/24 10.10.20.1
+
+VPC5
+ip 10.10.20.55/24 10.10.20.1
+
+==================================================
+
+VLAN 30
+VPC1
+ip 10.10.30.50/24 10.10.30.1
+
+VPC6
+ip 10.10.30.55/24 10.10.30.1
+
+
+
