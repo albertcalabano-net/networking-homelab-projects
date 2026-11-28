@@ -1,0 +1,69 @@
+Basic Switch & Router Setup
+
+
+R1
+en
+conf t
+host Core_Router01
+enable secret password
+service password-encryption
+username admin.local privilege 15 secret admin1234
+ip domain-name local.domain
+crypto key generate rsa modulus 1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input all
+line console 0 
+login local
+exit
+int f0/0
+no shut
+duplex full
+int f0/0.10
+encap dot 10
+ip add 10.10.10.1 255.255.255.0
+end
+wr
+
+
+SW1
+en
+conf t
+host Core_Switch01
+enable secret password
+service password-encryption
+username admin.local privilege 15 secret admin1234
+ip domain-name local.domain
+crypto key generate rsa modulus 1024
+ip ssh version 2
+line vty 0 15
+login local
+transport input ssh
+line console 0
+login local
+exit
+vlan 10 
+name MGMT
+int vlan 10
+no shut
+ip add 10.10.10.2 255.255.255.0
+exit
+int g0/0
+switchport
+switch trunk enc dot1
+switch mode trunk
+exit
+int g0/1
+switch mode access
+swit access vlan 10
+exit
+ip ssh client algorithm encryption aes256-cbc aes192-cbc aes128-cbc
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr aes256-cbc
+end
+wr
+
+
+Note:  VPC is not capable on testing remote ssh/telnet.  Router and switch will be used for testing.
+
+
