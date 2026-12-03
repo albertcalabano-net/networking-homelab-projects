@@ -53,7 +53,7 @@ network-engineering-portfolio/
 
 *Focus: Initial CLI provisioning, IPv4 subnetting, VLAN segmentation, link aggregation, Layer 2 access hardening, and basic inter-VLAN routing.*
 
-- **[Lab 01: Basic Switch and Router Setup](./01-beginner/lab-01-basic-switch-and-router-setup/README.md)** — Console/VTY access, hostnames, password encryption, banners, and baseline device management.
+- **[Lab 01: Basic Switch and Router Setup](./01-beginner/lab-01-basic-switch-&-router-setup/)** — Console/VTY access, hostnames, password encryption, banners, and baseline device management.
 - **[Lab 02: IPv4 Subnetting and Router-to-Router Connectivity](./01-beginner/lab-02-ipv4-subnetting-and-router-connectivity/README.md)** — VLSM addressing, interface activation, and point-to-point Layer 3 reachability.
 - **[Lab 03: VLANs and 802.1Q Trunking](./01-beginner/lab-03-vlans-and-8021q-trunking/README.md)** — Broadcast domain segmentation and IEEE 802.1Q tagged trunk links.
 - **[Lab 04: EtherChannel (LACP and PAgP)](./01-beginner/lab-04-etherchannel-lacp-and-pagp/README.md)** — Link aggregation, load balancing, and active/passive versus desirable/auto negotiation modes.
