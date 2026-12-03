@@ -53,11 +53,11 @@ network-engineering-portfolio/
 
 *Focus: Initial CLI provisioning, IPv4 subnetting, VLAN segmentation, link aggregation, Layer 2 access hardening, and basic inter-VLAN routing.*
 
-- **[Lab 01: Basic Switch and Router Setup](./01-beginner/lab-01-basic-switch-&-router-setup/)** — Console/VTY access, hostnames, password encryption, banners, and baseline device management.
-- **[Lab 02: IPv4 Subnetting and Router-to-Router Connectivity](./01-beginner/lab-02-ipv4-subnetting-and-router-connectivity/README.md)** — VLSM addressing, interface activation, and point-to-point Layer 3 reachability.
-- **[Lab 03: VLANs and 802.1Q Trunking](./01-beginner/lab-03-vlans-and-8021q-trunking/README.md)** — Broadcast domain segmentation and IEEE 802.1Q tagged trunk links.
-- **[Lab 04: EtherChannel (LACP and PAgP)](./01-beginner/lab-04-etherchannel-lacp-and-pagp/README.md)** — Link aggregation, load balancing, and active/passive versus desirable/auto negotiation modes.
-- **[Lab 05: Port Security, CDP and LLDP](./01-beginner/lab-05-port-security-cdp-lldp/README.md)** — Sticky MAC learning, `shutdown`/`restrict`/`protect` violation modes, and proprietary versus open neighbor discovery protocols.
+- **[Lab 01: Basic Switch and Router Setup](./beginner/Lab%2001%20-%20Basic%20Switch%20%26%20Router%20Setup)** — Console/VTY access, hostnames, password encryption, banners, and baseline device management.
+- **[Lab 02: IPv4 Subnetting and Router-to-Router Connectivity](./beginner/Lab%2002%20-%20IPv4%20Subnetting%20and%20Router-to-Route)** — VLSM addressing, interface activation, and point-to-point Layer 3 reachability. 
+- **[Lab 03: VLANs and 802.1Q Trunking](.beginner/Lab%2003%20-%20VLANs%20and%20802.1Q%20Trunking%20Across%20Two%20Switches)** — Broadcast domain segmentation and IEEE 802.1Q tagged trunk links.
+- **[Lab 04: EtherChannel (LACP and PAgP)](./beginner/Lab%2004%20-%20EtherChannel%20LACP%20and%20PAgP)** — Link aggregation, load balancing, and active/passive versus desirable/auto negotiation modes.
+- **[Lab 05: Port Security, CDP and LLDP](./beginner/Lab%2005%20-%20Port%20Security%2C%20CDP%20and%20LLDP)** — Sticky MAC learning, `shutdown`/`restrict`/`protect` violation modes, and proprietary versus open neighbor discovery protocols.
 - **[Lab 06: Router-on-a-Stick (ROAS)](./01-beginner/lab-06-router-on-a-stick-roas/README.md)** — Subinterface encapsulation (`dot1q`) and single-router inter-VLAN routing.
 - **[Lab 07: Inter-VLAN Routing Using Layer 3 Switches (SVIs)](./01-beginner/lab-07-inter-vlan-routing/README.md)** — Multilayer switching, Switched Virtual Interfaces (SVIs), and IP routing.
 
