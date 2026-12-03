@@ -1,0 +1,80 @@
+Lab 07 - Inter-VLAN Routing
+
+L3_Switch
+en
+conf t
+hostname L3_Switch
+ip routing
+vlan 10
+vlan 20
+int vlan 10
+ip add 10.10.10.1 255.255.255.0
+no shut
+int vlan 20
+ip add 10.10.20.1 255.255.255.0
+no shut
+int range g0/0-1
+switchport trun enca dot1
+switchport mode trunk
+end
+wr
+
+================================================
+
+L2_Switch01
+en
+conf t
+host L2_Switch01
+int g0/0
+switch trunk encap dot1
+switchport mode trunk
+int g0/1
+switchport mode access
+switchport access vlan 10
+int g0/2
+switchport mode access
+switchport access vlan 20
+end
+wr
+
+================================================
+
+L2_Switch02
+en
+conf t
+host L2_Switch02
+int g0/0
+switch trunk encap dot1
+switchport mode trunk
+int g0/1
+switchport mode access
+switchport access vlan 10
+int g0/2
+switchport mode access
+switchport access vlan 20
+end
+wr
+
+================================================
+
+VLAN 10
+VPC1 - ip 10.10.10.100/24 10.10.10.1
+VPC3 - ip 10.10.10.150/24 10.10.10.1
+
+================================================
+
+VLAN 20
+VPC2 - ip 10.10.20.100/24 10.10.20.1
+VPC4 - ip 10.10.20.150/24 10.10.20.1
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,55 @@
+ROAS basic configuration
+
+R1
+en
+conf t
+host R1
+int e1/0
+no shut
+int e1/0.10
+no shut
+encapsulation dot1Q 10
+ip add 10.10.10.1 255.255.255.0
+int e1/0.20
+no shut
+encapsulation dot1Q 20
+ip add 10.10.20.1 255.255.255.0
+int e1/0.30
+no shut
+encapsulation dot1Q 30
+ip add 10.10.30.1 255.255.255.0
+end
+wr
+
+
+
+CoreSw1
+en
+conf t
+host CoreSW1
+vlan 10
+name HR
+vlan 20
+name IT
+vlan 30
+name NOC
+exit
+int g0/0
+switchport mode trunk
+switchport trunk allowed vlan 1,10,20,30
+int g0/1
+swi mode acc
+sw acc vlan 10
+int g0/2
+swi mode acc
+sw acc vlan 20
+int g0/3
+swi mode acc
+sw acc vlan 30
+end
+wr
+
+
+
+
+
