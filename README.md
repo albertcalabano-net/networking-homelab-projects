@@ -136,7 +136,7 @@ The following table represents the technologies covered throughout this portfoli
 
 If you are a fellow network engineer, hiring manager, or student reviewing these labs, feel free to open an issue or reach out.
 
-- **LinkedIn:** `[[Add LinkedIn URL]](https://www.linkedin.com/in/albert-calabano/)`
+- **LinkedIn:** `(https://www.linkedin.com/in/albert-calabano/)`
 - **Certifications / Target Track:** `CCNA, Fortinet NSE 4`
 
 Feedback, technical discussions, and suggestions for improving these labs are always welcome.
