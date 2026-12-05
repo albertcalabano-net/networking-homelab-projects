@@ -58,8 +58,8 @@ network-engineering-portfolio/
 - **[Lab 03: VLANs and 802.1Q Trunking](.beginner/Lab%2003%20-%20VLANs%20and%20802.1Q%20Trunking%20Across%20Two%20Switches)** — Broadcast domain segmentation and IEEE 802.1Q tagged trunk links.
 - **[Lab 04: EtherChannel (LACP and PAgP)](./beginner/Lab%2004%20-%20EtherChannel%20LACP%20and%20PAgP)** — Link aggregation, load balancing, and active/passive versus desirable/auto negotiation modes.
 - **[Lab 05: Port Security, CDP and LLDP](./beginner/Lab%2005%20-%20Port%20Security%2C%20CDP%20and%20LLDP)** — Sticky MAC learning, `shutdown`/`restrict`/`protect` violation modes, and proprietary versus open neighbor discovery protocols.
-- **[Lab 06: Router-on-a-Stick (ROAS)](./01-beginner/lab-06-router-on-a-stick-roas/README.md)** — Subinterface encapsulation (`dot1q`) and single-router inter-VLAN routing.
-- **[Lab 07: Inter-VLAN Routing Using Layer 3 Switches (SVIs)](./01-beginner/lab-07-inter-vlan-routing/README.md)** — Multilayer switching, Switched Virtual Interfaces (SVIs), and IP routing.
+- **[Lab 06: Router-on-a-Stick (ROAS)](beginner/Lab%2006%20-%20(ROAS)%20Inter-VLAN%20Routing)** — Subinterface encapsulation (`dot1q`) and single-router inter-VLAN routing.
+- **[Lab 07: Inter-VLAN Routing Using Layer 3 Switches (SVIs)](.beginner/Lab%2007%20-%20Inter-VLAN%20Routing%20via%20Layer%203%20Switch)** — Multilayer switching, Switched Virtual Interfaces (SVIs), and IP routing.
 
 ### 🟡 Level 2: Intermediate (Loop Prevention, Dynamic Routing & Network Services)
 
