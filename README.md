@@ -125,6 +125,7 @@ The following table represents the technologies covered throughout this portfoli
 | Network Emulation | EVE-NG |
 | Virtual Routers | Cisco IOSv |
 | Virtual Switches | Cisco IOSvL2 |
+| Virtual Firewalls | Fortigate |
 | End Devices | VPCS |
 | Topology Files | EVE-NG `.unl` files |
 | Documentation | Markdown |
