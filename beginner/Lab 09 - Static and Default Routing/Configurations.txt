@@ -1,0 +1,51 @@
+Lab 09 - Static and Default Routing
+
+R1
+en
+conf t
+host R1
+int f0/0
+no shut
+ip add 192.168.10.1 255.255.255.252
+exit
+int f1/0
+no shut
+ip add 10.10.10.1 255.255.255.0
+exit
+int f2/0
+no shut
+ip add dhcp
+exit
+ip route 10.10.20.0 255.255.255.0 192.168.10.2
+ip route 0.0.0.0 0.0.0.0 192.168.164.2
+end
+wr
+
+=============================================
+
+R2
+en
+conf t
+host R2
+int f0/0
+no shut
+ip add 192.168.10.2 255.255.255.252
+exit
+int f1/0
+no shut
+ip add 10.10.20.1 255.255.255.0
+exit
+ip route 10.10.10.0 255.255.255.0 192.168.10.1
+ip route 0.0.0.0 0.0.0.0 192.168.10.1
+end
+wr
+
+=============================================
+
+VPC1
+ip 10.10.10.100/24 10.10.10.1
+
+VPC2
+ip 10.10.20.100/24 10.10.20.1
+
+
