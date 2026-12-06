@@ -65,12 +65,12 @@ network-engineering-portfolio/
 
 *Focus: Spanning-tree convergence, resilient static/dynamic routing, automated IP assignment, address translation, and packet filtering.*
 
-- **[Lab 08: STP, RSTP and PVST](./02-intermediate/lab-08-stp-rstp-pvst/README.md)** — Root bridge election, port roles/states, rapid convergence, and per-VLAN load balancing.
+- **Lab 08: STP, RSTP and PVST** — Root bridge election, port roles/states, rapid convergence, and per-VLAN load balancing. `Planned`
 - **[Lab 09: Static and Default Routing](beginner/Lab%2009%20-%20Static%20and%20Default%20Routing)** — Next-hop/exit-interface routing, default routes, and floating static routes using Administrative Distance (AD).
-- **[Lab 10: Single-Area OSPFv2](./02-intermediate/lab-10-single-area-ospfv2/README.md)** — Neighbor adjacencies, DR/BDR election, passive interfaces, and wildcard mask network advertisements.
-- **[Lab 11: DHCP Server and Relay](./02-intermediate/lab-11-dhcp-server-and-relay/README.md)** — Local router DHCP address pools, excluded addresses, and `ip helper-address` forwarding across subnets.
-- **[Lab 12: NAT and PAT](./02-intermediate/lab-12-nat-and-pat/README.md)** — Static 1:1 NAT mappings, dynamic NAT pools, and Port Address Translation (NAT Overload).
-- **[Lab 13: Standard and Extended ACLs](./02-intermediate/lab-13-standard-and-extended-acls/README.md)** — Source/destination/port-based traffic filtering, implicit deny behavior, and optimal ACL placement.
+- **Lab 10: Single-Area OSPFv2** — Neighbor adjacencies, DR/BDR election, passive interfaces, and wildcard mask network advertisements. `Planned`
+- **Lab 11: DHCP Server and Relay** — Local router DHCP address pools, excluded addresses, and `ip helper-address` forwarding across subnets. `Planned`
+- **Lab 12: NAT and PAT** — Static 1:1 NAT mappings, dynamic NAT pools, and Port Address Translation (NAT Overload). `Planned`
+- **Lab 13: Standard and Extended ACLs** — Source/destination/port-based traffic filtering, implicit deny behavior, and optimal ACL placement. `Planned`
 
 ### 🔴 Level 3: Advanced (Enterprise Routing, High Availability & Security)
 
