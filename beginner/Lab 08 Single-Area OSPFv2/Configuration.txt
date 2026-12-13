@@ -1,0 +1,74 @@
+Lab 10: Single-Area OSPFv2
+
+R1
+en
+conf t
+host R1
+int f0/0
+ip add 192.168.10.1 255.255.255.252
+no shut
+
+int f1/0
+ip add 10.10.10.1 255.255.255.0
+no shut
+
+interface FastEthernet2/0
+description Link to INTERNET
+ip address dhcp
+no shut
+exit
+
+router ospf 1
+router-id 1.1.1.1
+netw 192.168.10.0 0.0.0.3 area 0
+net 10.10.10.0 0.0.0.255 area 0
+default-information orig
+end
+wr mem
+
+=====================================================
+
+R2
+en
+conf t
+host R2
+
+int f0/0
+ip add 192.168.10.2 255.255.255.252
+no shut
+
+int f1/0
+ip add 10.10.20.1 255.255.255.0
+no shut
+exit
+
+router ospf 1
+router-id 2.2.2.2
+net 192.168.10.0 0.0.0.3 area 0
+net 10.10.20.0 0.0.0.255 area 0
+end
+wr
+
+=====================================================
+
+R3
+en
+conf t
+host R3
+
+int f0/0
+ip add 10.10.10.2 255.255.255.0
+no shut
+
+int f1/0
+ip add 10.10.20.2 255.255.255.0
+no shut
+exit
+
+router ospf 1
+router-id 3.3.3.3
+net 10.10.10.0 0.0.0.255 area 0
+net 10.10.20.0 0.0.0.255 area 0
+end
+wr
+
