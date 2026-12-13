@@ -1,0 +1,140 @@
+Lab 10 - DHCP Server & Relay
+
+Core
+en
+conf t
+vlan 2
+name MGMT
+vlan 10
+name HR
+vlan 20
+name IT
+vlan 30
+name NOC
+int vlan 2
+no shut
+ip add 10.10.2.1 255.255.255.0
+int vlan 10
+no shut
+ip add 10.10.10.1 255.255.255.0
+ip helper 10.10.99.2
+int vlan 20
+no shut
+ip add 10.10.20.1 255.255.255.0
+ip helper 10.10.99.2
+int vlan 30
+no shut
+ip add 10.10.30.1 255.255.255.0
+ip helper 10.10.99.2
+int g0/0
+no switchport
+ip add 10.10.255.1 255.255.255.252
+int g0/1
+no switchport
+ip add 10.10.99.1 255.255.255.0
+int g0/2
+switchport trunk encap dot
+switchport mode trunk
+int g0/3
+switchport trunk encap dot
+switchport mode trunk
+int g1/0
+switchport trunk encap dot
+switchport mode trunk
+exit
+ip route 0.0.0.0 0.0.0.0 10.10.255.2
+end
+wr
+
+
+HR Switch
+en
+conf t
+host HR_SW
+int g0/0
+swi trunk encap dot
+swit mode trunk
+int range g0/1-3
+switch mode acc
+swit access vlan 10
+end
+wr
+
+
+IT Switch
+en
+conf t
+host HR_SW
+int g0/0
+swi trunk encap dot
+swit mode trunk
+int range g0/1-3
+switch mode acc
+swit access vlan 20
+end
+wr
+
+
+NOC Switch
+en
+conf t
+host HR_SW
+int g0/0
+swi trunk encap dot
+swit mode trunk
+int range g0/1-3
+switch mode acc
+swit access vlan 30
+end
+wr
+
+
+DHCP Server
+en
+conf t
+host DHCP_Server
+int f0/0
+no shut
+ip add 10.10.99.2 255.255.255.0
+exit
+ip dhcp exclude 10.10.10.0 10.10.10.10
+ip dhcp exclude 10.10.20.0 10.10.20.10
+ip dhcp exclude 10.10.30.0 10.10.30.10
+ip dhcp pool VLAN10
+network 10.10.10.0 255.255.255.0
+default 10.10.10.1
+dns 8.8.8.8
+ip dhcp pool VLAN20
+network 10.10.20.0 255.255.255.0
+default 10.10.20.1
+dns 8.8.8.8
+ip dhcp pool VLAN30
+network 10.10.30.0 255.255.255.0
+default 10.10.30.1
+dns 8.8.8.8
+end
+wr
+
+
+
+R1
+en
+conf t
+host R1
+int e1/0
+duplex full
+ip add dhcp
+exit
+int fa0/0
+no shut
+ip add 10.10.255.2 255.255.255.252
+exit
+ip route 0.0.0.0 0.0.0.0 e1/0 dhcp
+ip route 10.10.10.0 255.255.255.0 10.10.255.1
+end
+wr
+
+
+
+
+
