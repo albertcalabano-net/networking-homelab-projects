@@ -1,51 +1,57 @@
 Lab 10 - DHCP Server & Relay
 
+NOTE: DHCP SERVER IS A CONFIGURED ROUTER ONLY.
+
 Core
 en
 conf t
-vlan 2
-name MGMT
+host Core_SW
 vlan 10
 name HR
 vlan 20
 name IT
 vlan 30
 name NOC
-int vlan 2
-no shut
-ip add 10.10.2.1 255.255.255.0
+vlan 99
+name DHCP_Network
 int vlan 10
 no shut
 ip add 10.10.10.1 255.255.255.0
-ip helper 10.10.99.2
+ip helper 10.10.99.100
 int vlan 20
 no shut
 ip add 10.10.20.1 255.255.255.0
-ip helper 10.10.99.2
+ip helper 10.10.99.100
 int vlan 30
 no shut
 ip add 10.10.30.1 255.255.255.0
-ip helper 10.10.99.2
-int g0/0
-no switchport
-ip add 10.10.255.1 255.255.255.252
-int g0/1
-no switchport
+ip helper 10.10.99.100
+int vlan 99
+no shut
 ip add 10.10.99.1 255.255.255.0
+exit
+int g0/1
+switchport trunk encap dot
+switchport mode trunk 
+switchport trunk all vlan 10,20,30,99
 int g0/2
 switchport trunk encap dot
-switchport mode trunk
+switchport mode trunk 
+switchport trunk all vlan 10,99
 int g0/3
 switchport trunk encap dot
-switchport mode trunk
-int g1/0
+switchport mode trunk 
+switchport trunk all vlan 20,99 
+int g0/0
 switchport trunk encap dot
 switchport mode trunk
-exit
-ip route 0.0.0.0 0.0.0.0 10.10.255.2
+switchport trunk all vlan 30,99 
+exit 
+ip routing
 end
 wr
 
+==================================================
 
 HR Switch
 en
@@ -60,11 +66,12 @@ swit access vlan 10
 end
 wr
 
+==================================================
 
 IT Switch
 en
 conf t
-host HR_SW
+host IT_SW
 int g0/0
 swi trunk encap dot
 swit mode trunk
@@ -74,11 +81,12 @@ swit access vlan 20
 end
 wr
 
+==================================================
 
 NOC Switch
 en
 conf t
-host HR_SW
+host NOC_SW
 int g0/0
 swi trunk encap dot
 swit mode trunk
@@ -88,6 +96,7 @@ swit access vlan 30
 end
 wr
 
+==================================================
 
 DHCP Server
 en
@@ -95,7 +104,10 @@ conf t
 host DHCP_Server
 int f0/0
 no shut
-ip add 10.10.99.2 255.255.255.0
+duplex full
+int f0/0.99
+enca dot1 99
+ip add 10.10.99.100 255.255.255.0
 exit
 ip dhcp exclude 10.10.10.0 10.10.10.10
 ip dhcp exclude 10.10.20.0 10.10.20.10
@@ -112,29 +124,21 @@ ip dhcp pool VLAN30
 network 10.10.30.0 255.255.255.0
 default 10.10.30.1
 dns 8.8.8.8
+exit
+ip route 0.0.0.0 0.0.0.0 10.10.99.1
 end
 wr
 
+==================================================
 
-
-R1
+DHCP_Switch
 en
 conf t
-host R1
-int e1/0
-duplex full
-ip add dhcp
-exit
-int fa0/0
-no shut
-ip add 10.10.255.2 255.255.255.252
-exit
-ip route 0.0.0.0 0.0.0.0 e1/0 dhcp
-ip route 10.10.10.0 255.255.255.0 10.10.255.1
+host DHCP_Switch
+vlan 99
+int range g0/0-1
+switchport trunk encap dot
+switchport mode trunk
+switch trunk all vlan 10,20,30,99
 end
 wr
-
-
-
-
-
